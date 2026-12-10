@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -32,7 +32,6 @@
       ctx.translate(cx, cy);
       ctx.scale(scale, scale);
 
-      // White circle with soft shadow
       ctx.shadowColor = 'rgba(0,0,0,0.22)';
       ctx.shadowBlur = 24;
       ctx.shadowOffsetY = 8;
@@ -42,7 +41,6 @@
       ctx.fill();
       ctx.shadowColor = 'transparent';
 
-      // Green Nature Leaf behind book
       ctx.fillStyle = '#10b981';
       ctx.beginPath();
       ctx.moveTo(0, -135);
@@ -57,31 +55,18 @@
       ctx.lineTo(0, -40);
       ctx.stroke();
 
-      // Open Book Pages
       ctx.fillStyle = '#e0f2fe';
       ctx.strokeStyle = '#0277bd';
       ctx.lineWidth = 10;
       ctx.lineJoin = 'round';
-      // Left page
       ctx.beginPath();
-      ctx.moveTo(0, -45);
-      ctx.lineTo(-108, -62);
-      ctx.lineTo(-108, 72);
-      ctx.lineTo(0, 88);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-      // Right page
-      ctx.beginPath();
-      ctx.moveTo(0, -45);
-      ctx.lineTo(108, -62);
-      ctx.lineTo(108, 72);
-      ctx.lineTo(0, 88);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
+      ctx.moveTo(0, -45); ctx.lineTo(-108, -62); ctx.lineTo(-108, 72); ctx.lineTo(0, 88);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
 
-      // Centered Letters A and অ
+      ctx.beginPath();
+      ctx.moveTo(0, -45); ctx.lineTo(108, -62); ctx.lineTo(108, 72); ctx.lineTo(0, 88);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillStyle = '#0277bd';
@@ -96,7 +81,6 @@
     }
 
     function renderAll() {
-      // 1. Draw 512x512 Icon
       const ic = document.getElementById('iconCanvas').getContext('2d');
       const g1 = ic.createLinearGradient(0, 0, 512, 512);
       g1.addColorStop(0, '#01579b');
@@ -106,7 +90,6 @@
       ic.fillRect(0, 0, 512, 512);
       drawLogoMark(ic, 256, 256, 1.0);
 
-      // 2. Draw 1024x500 Banner
       const bc = document.getElementById('bannerCanvas').getContext('2d');
       const g2 = bc.createLinearGradient(0, 0, 1024, 500);
       g2.addColorStop(0, '#014f86');
@@ -115,11 +98,11 @@
       bc.fillStyle = g2;
       bc.fillRect(0, 0, 1024, 500);
 
-      // Sun & soft Bangladesh green nature hills
+      // Sun placed cleanly in upper right corner without touching text
       bc.fillStyle = 'rgba(255, 213, 79, 0.22)';
-      bc.beginPath(); bc.arc(900, 105, 85, 0, Math.PI*2); bc.fill();
+      bc.beginPath(); bc.arc(940, 75, 62, 0, Math.PI*2); bc.fill();
       bc.fillStyle = '#ffd54f';
-      bc.beginPath(); bc.arc(900, 105, 48, 0, Math.PI*2); bc.fill();
+      bc.beginPath(); bc.arc(940, 75, 34, 0, Math.PI*2); bc.fill();
 
       bc.fillStyle = 'rgba(16, 185, 129, 0.35)';
       bc.beginPath();
@@ -133,39 +116,36 @@
       bc.quadraticCurveTo(880, 475, 1024, 425); bc.lineTo(1024, 500); bc.lineTo(0, 500);
       bc.fill();
 
-      // Logo on left
-      drawLogoMark(bc, 215, 240, 0.78);
+      drawLogoMark(bc, 195, 245, 0.76);
 
-      // Text on right
       bc.textAlign = 'left';
       bc.fillStyle = '#b2ebf2';
-      bc.font = '600 22px "Noto Sans Bengali", sans-serif';
-      bc.fillText('বিসমিল্লাহির রাহমানির রাহিম • In the name of Allah', 400, 115);
+      bc.font = '600 20px "Noto Sans Bengali", sans-serif';
+      bc.fillText('বিসমিল্লাহির রাহমানির রাহিম • In the name of Allah', 365, 115);
 
       bc.fillStyle = '#ffffff';
-      bc.font = 'bold 72px system-ui, sans-serif';
-      bc.fillText('Sahoj English', 400, 195);
+      bc.font = 'bold 68px system-ui, sans-serif';
+      bc.fillText('Sahoj English', 365, 192);
 
       bc.fillStyle = '#e0f2fe';
-      bc.font = 'bold 30px "Noto Sans Bengali", sans-serif';
-      bc.fillText('সহজ ইংলিশ • বাচ্চা থেকে বড় সবার জন্য ইংরেজি শিক্ষা', 400, 250);
+      bc.font = 'bold 25px "Noto Sans Bengali", sans-serif';
+      bc.fillText('সহজ ইংলিশ • বাচ্চা থেকে বড় সবার জন্য ইংরেজি শিক্ষা', 365, 245);
 
-      // Feature Pills
       const pills = ['Voice AI', 'A-Z & 1-100', 'Offline Ready'];
-      let px = 400;
-      bc.font = 'bold 20px system-ui, sans-serif';
+      let px = 365;
+      bc.font = 'bold 19px system-ui, sans-serif';
       pills.forEach(p => {
-        const w = bc.measureText(p).width + 34;
+        const w = bc.measureText(p).width + 32;
         bc.fillStyle = 'rgba(255,255,255,0.18)';
-        bc.beginPath(); bc.roundRect(px, 285, w, 42, 21); bc.fill();
+        bc.beginPath(); bc.roundRect(px, 282, w, 40, 20); bc.fill();
         bc.fillStyle = '#ffffff';
-        bc.fillText(p, px + 17, 313);
-        px += w + 14;
+        bc.fillText(p, px + 16, 309);
+        px += w + 12;
       });
 
       bc.fillStyle = '#a7f3d0';
-      bc.font = '600 22px "Noto Sans Bengali", sans-serif';
-      bc.fillText('By Mr. Al Amin • Cumilla, Bangladesh', 400, 385);
+      bc.font = '600 21px "Noto Sans Bengali", sans-serif';
+      bc.fillText('By Mr. Al Amin • Cumilla, Bangladesh', 365, 382);
     }
 
     function downloadCanvas(id, filename) {
